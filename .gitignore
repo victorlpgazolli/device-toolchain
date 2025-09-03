@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+target/
+*.iml
+local.properties
+
+# IDE (IntelliJ IDEA)
+.idea/artifacts/
+.idea/caches/
+.idea/*.xml
+.idea/*.json
+
+# macOS
+.DS_Store
+
+# Android Specific
+/captures
+.externalNativeBuild/
+.cxx/
+
+# iOS Specific
+# Swift Package Manager dependencies
+.build/
+Package.resolved
+
+# Carthage dependencies
+Carthage/Build/
+
+# Secrets and sensitive data
+secrets.properties
+*.log
+*.tmp
+
+node_modules/
+
+.kotlin

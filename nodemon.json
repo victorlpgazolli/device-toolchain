@@ -1,0 +1,5 @@
+{
+  "watch": ["composeApp"],
+  "ext": "kt",
+  "exec": "./gradlew wasmJsBrowserDevelopmentRun --no-configuration-cache"
+}

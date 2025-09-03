@@ -1,0 +1,10 @@
+{
+  "name": "device-toolchain",
+  "private": true,
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "scripts": {
+    "start": "nodemon"
+  }
+}
