@@ -6,7 +6,8 @@ import kotlinx.browser.document
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
+    val entrypoint = Entrypoint()
     ComposeViewport(document.body!!) {
-        App()
+        entrypoint.Content()
     }
 }

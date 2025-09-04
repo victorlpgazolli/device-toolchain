@@ -1,41 +1,16 @@
 package dev.victorlpgazolli.devicetoolchain
 
-import androidx.compose.ui.window.application
-import androidx.compose.ui.window.Window
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.background
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.awt.ComposePanel
-import androidx.compose.ui.awt.ComposeWindow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.platform.LocalWindowInfo
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.launch
-import org.kodein.di.DIAware
-import org.kodein.di.compose.localDI
-import org.kodein.di.compose.rememberInstance
-import org.kodein.di.compose.withDI
-import org.kodein.di.instance
-import java.awt.Point
-import java.awt.SystemColor.window
-import java.awt.Window
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.application
 import java.io.BufferedReader
 import java.io.InputStreamReader
-import java.lang.System.setProperty
-import java.util.Properties
-import javax.swing.JPanel
-import kotlin.apply
-import kotlin.math.roundToInt
 
 fun waitForExitCode(
     command: String,
@@ -64,26 +39,28 @@ fun runShellCommand(command: String): String {
     return output.toString()
 }
 fun main() = application(exitProcessOnExit = true) {
+
+    val entrypoint = Entrypoint()
+
     Window(
         onCloseRequest = ::exitApplication,
         title = "DeviceToolchain",
         resizable = true,
     ) {
-        withDI(kodein) {
-            val listener by rememberInstance<CommandListener>()
-            val requests by listener.collectRequestsAsState()
-
-            LaunchedEffect(requests) {
-                println("Request: $requests")
-                when (val requests = requests) {
-                    is Command.ListDevices -> {
-                        val hasIOSCLI = waitForExitCode("ios --version") == 0
-                        println("hasIOSCLI: $hasIOSCLI")
-                        listener.answer(requests)
-                    }
-                    else -> {}
-                }
-            }
+//            val listener by rememberInstance<CommandListener>()
+//            val requests by listener.collectRequestsAsState()
+//
+//            LaunchedEffect(requests) {
+//                println("Request: $requests")
+//                when (val requests = requests) {
+//                    is Command.ListDevices -> {
+//                        val hasIOSCLI = waitForExitCode("ios --version") == 0
+//                        println("hasIOSCLI: $hasIOSCLI")
+//                        listener.answer(requests)
+//                    }
+//                    else -> {}
+//                }
+//            }
 
             LaunchedEffect(window) {
                 when (System.getProperty("os.name")) {
@@ -107,9 +84,8 @@ fun main() = application(exitProcessOnExit = true) {
                     .padding(top = 30.dp),
             ) {
                 Column(Modifier.fillMaxSize()) {
-                    App()
+                    entrypoint.Content()
                 }
             }
-        }
     }
 }

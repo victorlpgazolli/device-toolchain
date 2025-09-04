@@ -15,7 +15,10 @@ kotlin {
     wasmJs {
         browser {
             commonWebpackConfig {
-                devServer?.open = false
+                devServer?.apply {
+                    open = false
+                    port = 8080
+                }
             }
         }
         binaries.executable()
