@@ -26,7 +26,6 @@ import dev.victorlpgazolli.devicetoolchain.di.appModule
 import dev.victorlpgazolli.devicetoolchain.di.rememberScreen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.Screen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.DeviceManagement
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.DeviceManagementScreen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiModel
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.ViewType
@@ -104,7 +103,7 @@ class Entrypoint {
                         Box(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
                             when (uiState.currentView) {
                                 ViewType.DEVICES -> deviceManagementScreen.Content()
-                                ViewType.SETTINGS -> DeviceManagementScreen.Content()
+                                ViewType.SETTINGS -> settingsScreen.Content()
                             }
                         }
                     }
