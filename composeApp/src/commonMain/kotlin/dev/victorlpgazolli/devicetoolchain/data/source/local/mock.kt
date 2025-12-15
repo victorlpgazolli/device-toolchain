@@ -1,19 +1,23 @@
-package dev.victorlpgazolli.devicetoolchain.ui
+package dev.victorlpgazolli.devicetoolchain.data.source.local
 
-import dev.victorlpgazolli.devicetoolchain.ui.models.Device
-import dev.victorlpgazolli.devicetoolchain.ui.models.DeviceStatus
-import dev.victorlpgazolli.devicetoolchain.ui.models.NetworkInfo
-import dev.victorlpgazolli.devicetoolchain.ui.models.NetworkType
-import dev.victorlpgazolli.devicetoolchain.ui.models.Platform
-import dev.victorlpgazolli.devicetoolchain.ui.models.StorageInfo
+import dev.victorlpgazolli.devicetoolchain.data.model.Device
+import dev.victorlpgazolli.devicetoolchain.data.model.DeviceId
+import dev.victorlpgazolli.devicetoolchain.data.model.DeviceStatus
+import dev.victorlpgazolli.devicetoolchain.data.model.NetworkInfo
+import dev.victorlpgazolli.devicetoolchain.data.model.NetworkType
+import dev.victorlpgazolli.devicetoolchain.data.model.Platform
+import dev.victorlpgazolli.devicetoolchain.data.model.StorageInfo
 
 
-class MockDataProvider {
+internal class MockDataProvider {
     fun getMockDevices(): List<Device> {
         return listOf(
             Device(
-                id = "1",
-                model = "Samsung Galaxy S23",
+                id = DeviceId("1"),
+                model = "Samsung Galaxy",
+                name = "Samsung Galaxy S23",
+                brand = "Samsung",
+                manufacturer = "Samsung",
                 osVersion = "Android 14",
                 platform = Platform.ANDROID,
                 status = DeviceStatus.ONLINE,
@@ -30,8 +34,11 @@ class MockDataProvider {
                 )
             ),
             Device(
-                id = "2",
-                model = "iPhone 15 Pro",
+                id = DeviceId("2"),
+                model = "iPhone",
+                name = "iPhone 15 Pro",
+                brand = "Apple",
+                manufacturer = "Apple",
                 osVersion = "iOS 17.1",
                 platform = Platform.IOS,
                 status = DeviceStatus.ONLINE,
@@ -48,8 +55,11 @@ class MockDataProvider {
                 )
             ),
             Device(
-                id = "3",
-                model = "Google Pixel 8",
+                id = DeviceId("3"),
+                model = "Google Pixel",
+                name = "Google Pixel 8",
+                brand = "Google",
+                manufacturer = "Google",
                 osVersion = "Android 14",
                 platform = Platform.ANDROID,
                 status = DeviceStatus.CONNECTING,
@@ -66,8 +76,11 @@ class MockDataProvider {
                 )
             ),
             Device(
-                id = "4",
+                id = DeviceId("4"),
                 model = "iPad Air",
+                name = "iPad Air",
+                brand = "Apple",
+                manufacturer = "Apple",
                 osVersion = "iPadOS 17.0",
                 platform = Platform.IOS,
                 status = DeviceStatus.OFFLINE,
@@ -84,8 +97,11 @@ class MockDataProvider {
                 )
             ),
             Device(
-                id = "5",
-                model = "OnePlus 11",
+                id = DeviceId("5"),
+                model = "OnePlus",
+                name = "OnePlus 11",
+                brand = "Samsung",
+                manufacturer = "Samsung",
                 osVersion = "Android 13",
                 platform = Platform.ANDROID,
                 status = DeviceStatus.ONLINE,

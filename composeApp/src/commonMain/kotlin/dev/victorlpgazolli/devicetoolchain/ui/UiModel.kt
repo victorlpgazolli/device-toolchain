@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 abstract class UiModel<S>(initialState: S) {
     private val stateFlow = MutableStateFlow<S>(initialState)
 
-    private val coroutineScope = CoroutineScope(Dispatchers.Default)
+    val coroutineScope = CoroutineScope(Dispatchers.Default)
 
     @Composable
     fun collectAsState() = stateFlow.collectAsState<S>(coroutineScope.coroutineContext)

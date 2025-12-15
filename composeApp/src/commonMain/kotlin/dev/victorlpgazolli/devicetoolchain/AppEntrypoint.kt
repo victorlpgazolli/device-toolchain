@@ -38,7 +38,6 @@ import kotlinx.coroutines.launch
 import org.kodein.di.compose.rememberInstance
 import org.kodein.di.compose.withDI
 
-
 class Entrypoint {
     @Composable
     fun Content() {

@@ -1,4 +1,4 @@
-package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.components
+package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -19,9 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.victorlpgazolli.devicetoolchain.ui.models.Device
-import dev.victorlpgazolli.devicetoolchain.ui.models.DeviceAction
-import dev.victorlpgazolli.devicetoolchain.ui.models.DeviceStatus
+import dev.victorlpgazolli.devicetoolchain.data.model.Device
+import dev.victorlpgazolli.devicetoolchain.data.model.DeviceAction
+import dev.victorlpgazolli.devicetoolchain.data.model.DeviceStatus
 
 @Composable
 fun DeviceActionsContent(

@@ -1,4 +1,4 @@
-package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.components
+package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,7 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.victorlpgazolli.devicetoolchain.ui.models.Device
+import dev.victorlpgazolli.devicetoolchain.data.model.Device
 import dev.victorlpgazolli.devicetoolchain.ui.screens.shared.PlatformIcon
 
 
@@ -85,7 +85,7 @@ fun DeviceTable(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = device.model,
+                                    text = "${device.brand} (${device.manufacturer})",
                                     fontWeight = FontWeight.Medium
                                 )
                                 Text(
@@ -95,7 +95,21 @@ fun DeviceTable(
                                 )
                             }
                         }
-                        Text(device.model, modifier = Modifier.weight(1f))
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = device.model,
+                                )
+                                Text(
+                                    text = device.name,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                         Text(device.osVersion, modifier = Modifier.weight(1f))
                         Text(device.platform.name, modifier = Modifier.weight(0.7f))
                         Row(

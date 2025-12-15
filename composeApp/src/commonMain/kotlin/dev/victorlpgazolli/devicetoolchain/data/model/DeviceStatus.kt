@@ -1,4 +1,4 @@
-package dev.victorlpgazolli.devicetoolchain.ui.models
+package dev.victorlpgazolli.devicetoolchain.data.model
 
 enum class DeviceStatus {
     ONLINE, OFFLINE, CONNECTING

@@ -1,49 +1,52 @@
 package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel
 
-import dev.victorlpgazolli.devicetoolchain.ui.MockDataProvider
+import dev.victorlpgazolli.devicetoolchain.data.model.Device
+import dev.victorlpgazolli.devicetoolchain.data.source.DeviceDataSource
 import dev.victorlpgazolli.devicetoolchain.ui.UiModel
-import dev.victorlpgazolli.devicetoolchain.ui.models.Device
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 public sealed class DeviceManagementUiAction {
     data object Refresh: DeviceManagementUiAction()
     data class ChangeTab(val tab: DeviceDetailTab): DeviceManagementUiAction()
     data class SelectDevice(val device: Device): DeviceManagementUiAction()
 
+    data object UnselectDevice: DeviceManagementUiAction()
+
     data class ChangeView(val view: ViewType): DeviceManagementUiAction()
 }
 
 class DeviceManagementUiModel(
-    private val mockDataProvider: MockDataProvider
+    private val deviceDataSource: DeviceDataSource
 ): UiModel<DeviceManagementUiState>(DeviceManagementUiState()) {
     init {
-        updateState { state ->
-            state.copy(
-                devices = mockDataProvider.getMockDevices()
-            )
-        }
-
+        handleAction(
+            DeviceManagementUiAction.Refresh
+        )
     }
-
     fun handleAction(action: DeviceManagementUiAction): Unit {
         when(action) {
             is DeviceManagementUiAction.Refresh -> refreshDevices()
             is DeviceManagementUiAction.ChangeTab -> changeTab(action.tab)
             is DeviceManagementUiAction.SelectDevice -> selectDevice(action.device)
+            is DeviceManagementUiAction.UnselectDevice -> unselectDevice()
             is DeviceManagementUiAction.ChangeView -> changeView(action.view)
         }
     }
 
-    fun refreshDevices() = updateState { state ->
-        state.copy(
-            loading = true
-        )
-    }.also {
-        updateState { state ->
-            delay(3000)
-            state.copy(
-                loading = false
+    fun refreshDevices() {
+        updateState {
+            it.copy(
+                loading = true
             )
+        }
+        coroutineScope.launch {
+            val devices = deviceDataSource.getDevices()
+            updateState {
+                it.copy(
+                    devices = devices,
+                    loading = false
+                )
+            }
         }
     }
     fun changeTab(tab: DeviceDetailTab) = updateState { state ->
@@ -58,7 +61,12 @@ class DeviceManagementUiModel(
     }
     fun selectDevice(device: Device) = updateState { state ->
         state.copy(
-            selectedDevice = device
+            selectedDeviceId = device.id,
+        )
+    }
+    fun unselectDevice() = updateState { state ->
+        state.copy(
+            selectedDeviceId = null
         )
     }
 }

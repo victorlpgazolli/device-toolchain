@@ -1,4 +1,4 @@
-package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement
+package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,12 +16,13 @@ import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.components.DeviceTable
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.sections.DeviceDetails
+import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components.DeviceTable
+import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.DeviceDetails
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiState
 
@@ -31,6 +32,13 @@ fun DeviceManagerScreen(
     uiState: DeviceManagementUiState,
     handleAction: (DeviceManagementUiAction) -> Unit
 ) {
+    val selectedDevice = remember(
+        uiState.selectedDeviceId,
+        uiState.loading,
+        uiState.devices
+    ) {
+        uiState.devices.find { it.id == uiState.selectedDeviceId }
+    }
     Column(modifier = Modifier.fillMaxSize()) {
         // Header
         Row(
@@ -86,7 +94,7 @@ fun DeviceManagerScreen(
             // Device Table
             Box(
                 modifier = Modifier
-                    .weight(if (uiState.selectedDevice != null) 1f else 2f)
+                    .weight(if (selectedDevice != null) 1f else 2f)
             ) {
                 if (uiState.loading) {
                     Box(
@@ -96,37 +104,36 @@ fun DeviceManagerScreen(
                         CircularProgressIndicator()
                     }
                 } else {
-                    DeviceTable(
-                        devices = uiState.devices,
-                        selectedDevice = uiState.selectedDevice,
-                        onDeviceSelected = { device ->
-                            handleAction(
-                                DeviceManagementUiAction.SelectDevice(device)
-                            )
-                        }
-                    )
-                }
-            }
-
-            // Device Details
-            uiState.selectedDevice?.let {
-                Box(modifier = Modifier.weight(1f)) {
-                    DeviceDetails(
-                        selectedDevice = uiState.selectedDevice,
-                        onTabSelected = { tab -> handleAction(
-                            DeviceManagementUiAction.ChangeTab(tab)
-                        ) },
-                        selectedTab = uiState.selectedTab,
-                        onActionExecuted = { action ->
+                    selectedDevice?.let {
+                        DeviceDetails(
+                            selectedDevice = it,
+                            onClose = { handleAction(DeviceManagementUiAction.UnselectDevice) },
+                            onTabSelected = { tab -> handleAction(
+                                DeviceManagementUiAction.ChangeTab(tab)
+                            ) },
+                            selectedTab = uiState.selectedTab,
+                            onActionExecuted = { action ->
 //                            uiState.isExecutingAction = true
 //                            CoroutineScope(Dispatchers.Main).launch {
 //                                delay(2000) // Simula execução da ação
 //                                uiState.isExecutingAction = false
 //                            }
-                        }
-                    )
+                            }
+                        )
+                    } ?:  DeviceTable(
+                            devices = uiState.devices,
+                            selectedDevice = selectedDevice,
+                            onDeviceSelected = { device ->
+                                handleAction(
+                                    DeviceManagementUiAction.SelectDevice(device)
+                                )
+                            }
+                        )
                 }
             }
+
+            // Device Details
+
         }
     }
 }

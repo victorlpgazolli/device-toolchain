@@ -1,10 +1,17 @@
-package dev.victorlpgazolli.devicetoolchain.ui.models
+package dev.victorlpgazolli.devicetoolchain.data.model
+
+import kotlin.jvm.JvmInline
 
 
+@JvmInline
+value class DeviceId(val value: String)
 
 data class Device(
-    val id: String,
+    val id: DeviceId,
+    val name: String,
     val model: String,
+    val brand: String,
+    val manufacturer: String,
     val osVersion: String,
     val platform: Platform,
     val status: DeviceStatus,

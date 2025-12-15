@@ -1,4 +1,4 @@
-package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.components
+package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,8 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.victorlpgazolli.devicetoolchain.ui.models.Device
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.utils.DeviceInfoFormat
+import dev.victorlpgazolli.devicetoolchain.data.model.Device
 
 @Composable
 fun DeviceDetailsContent(device: Device) {
@@ -156,7 +155,7 @@ fun DeviceDetailsContent(device: Device) {
                         ) {
                             Text("Used", color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(
-                                "${DeviceInfoFormat.formatBytes(storage.used)} / ${DeviceInfoFormat.formatBytes(storage.total)}",
+                                storage.getUsedStorage(),
                                 fontWeight = FontWeight.Medium
                             )
                         }

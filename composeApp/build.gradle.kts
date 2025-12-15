@@ -44,6 +44,12 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
         }
+        wasmJsMain.dependencies {
+            implementation(devNpm("nodemon", "3.1.10"))
+            implementation(npm("@yume-chan/adb", "2.1.0"))
+            implementation(npm("@yume-chan/stream-extra", "2.1.0"))
+            implementation(npm("@yume-chan/adb-daemon-webusb", "2.1.0"))
+        }
     }
 }
 

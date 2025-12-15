@@ -9,7 +9,7 @@ import org.kodein.di.instance
 internal val deviceManagementDiModule = DI.Module("deviceManagementDiModule") {
     bindSingleton <DeviceManagementUiModel> {
         DeviceManagementUiModel(
-            mockDataProvider = instance()
+            deviceDataSource = instance()
         )
     }
     bindScreen(DeviceManagementScreen)
