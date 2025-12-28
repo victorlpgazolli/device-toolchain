@@ -31,6 +31,7 @@ import dev.victorlpgazolli.devicetoolchain.navigation.DeviceManagementRoutes
 import dev.victorlpgazolli.devicetoolchain.navigation.LocalNavigator
 import dev.victorlpgazolli.devicetoolchain.navigation.fallbackRouteEntry
 import dev.victorlpgazolli.devicetoolchain.navigation.featureDeviceManagement
+import dev.victorlpgazolli.devicetoolchain.navigation.rememberDecorators
 import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavigator
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiState
@@ -119,6 +120,7 @@ fun DeviceManagerScreen(
                         NavDisplay(
                             entryProvider = entryProvider,
                             backStack = backStack,
+                            entryDecorators = rememberDecorators(backStack)
                         )
                     }
                 }

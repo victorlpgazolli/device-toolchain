@@ -21,7 +21,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -29,9 +28,9 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import dev.victorlpgazolli.devicetoolchain.di.appModule
-import dev.victorlpgazolli.devicetoolchain.navigation.LocalNavigator
 import dev.victorlpgazolli.devicetoolchain.navigation.RootRoutesStructure
 import dev.victorlpgazolli.devicetoolchain.navigation.appFeatures
+import dev.victorlpgazolli.devicetoolchain.navigation.rememberDecorators
 import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavigator
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiModel
@@ -110,12 +109,11 @@ class Entrypoint {
                             }
                         ) { paddingValues ->
                             Box(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
-                                CompositionLocalProvider(LocalNavigator provides navigator) {
-                                    NavDisplay(
-                                        backStack = backStack,
-                                        entryProvider = entryProvider,
-                                    )
-                                }
+                                NavDisplay(
+                                    backStack = backStack,
+                                    entryProvider = entryProvider,
+                                    entryDecorators = rememberDecorators(backStack)
+                                )
                             }
                         }
                     }

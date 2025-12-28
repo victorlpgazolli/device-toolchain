@@ -26,20 +26,55 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
 import dev.victorlpgazolli.devicetoolchain.data.model.Device
-import dev.victorlpgazolli.devicetoolchain.data.model.DeviceAction
 import dev.victorlpgazolli.devicetoolchain.data.model.DeviceStatus
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceDetailTab
+import dev.victorlpgazolli.devicetoolchain.navigation.DeviceInfoSectionTabs
+import dev.victorlpgazolli.devicetoolchain.navigation.deviceIdParamDecorator
+import dev.victorlpgazolli.devicetoolchain.navigation.featureDeviceInfoTabs
+import dev.victorlpgazolli.devicetoolchain.navigation.getFallbackScreen
+import dev.victorlpgazolli.devicetoolchain.navigation.rememberDecorators
 
+
+private fun NavKey.getLabel(): String {
+    return when (this) {
+        DeviceInfoSectionTabs.DeviceDetailsTab -> "Details"
+        DeviceInfoSectionTabs.DeviceActionsTab -> "Actions"
+        else -> "Unknown"
+    }
+}
+private fun NavKey.getSelectedIndex(): Int {
+    return when (this) {
+        DeviceInfoSectionTabs.DeviceDetailsTab -> 0
+        DeviceInfoSectionTabs.DeviceActionsTab -> 1
+        else -> 0
+    }
+}
 
 @Composable
 fun DeviceDetails(
     selectedDevice: Device,
     onClose: () -> Unit,
-    onTabSelected: (DeviceDetailTab) -> Unit,
-    selectedTab: DeviceDetailTab,
-    onActionExecuted: (DeviceAction) -> Unit
+    onTabSelected: (NavKey) -> Unit,
+    selectedTab: NavKey,
 ) {
+    println(selectedTab)
+    val entryProvider = entryProvider(
+        fallback = {
+            DeviceInfoSectionTabs.getFallbackScreen(selectedDevice.id)
+        }
+    ) {
+        featureDeviceInfoTabs(selectedDevice.id)
+    }
+
+    val backStack = rememberNavBackStack(
+        configuration = DeviceInfoSectionTabs.configuration,
+        *DeviceInfoSectionTabs.keys.toTypedArray()
+    )
+
     Card(
         modifier = Modifier.fillMaxSize(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -91,24 +126,27 @@ fun DeviceDetails(
                 }
             }
 
-            PrimaryTabRow(selectedTabIndex = selectedTab.ordinal) {
-                DeviceDetailTab.entries.forEach { tab ->
+            PrimaryTabRow(selectedTabIndex = selectedTab.getSelectedIndex()) {
+                DeviceInfoSectionTabs.keys.forEach { tab ->
                     Tab(
                         selected = selectedTab == tab,
                         onClick = { onTabSelected(tab) },
-                        text = { Text(tab.name) }
+                        text = { Text(tab.getLabel()) }
                     )
                 }
             }
 
             Box(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-                when (selectedTab) {
-                    DeviceDetailTab.DETAILS -> DeviceDetailsContent(selectedDevice)
-                    DeviceDetailTab.ACTIONS -> DeviceActionsContent(
-                        selectedDevice,
-                        onActionExecuted
+                NavDisplay(
+                    entryProvider = entryProvider,
+                    backStack = backStack,
+                    entryDecorators = rememberDecorators(
+                        backStack = backStack,
+                        additionalDecorators = arrayOf(
+                            deviceIdParamDecorator
+                        )
                     )
-                }
+                )
             }
         }
     }

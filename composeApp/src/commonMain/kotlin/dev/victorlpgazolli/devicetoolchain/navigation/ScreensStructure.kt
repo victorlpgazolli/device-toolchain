@@ -57,6 +57,32 @@ sealed class DeviceManagementRoutes : NavKey {
         }
     }
 }
+sealed class DeviceInfoSectionTabs {
+    @Serializable
+    data class DeviceDetailsTab(val deviceId: DeviceId? = null) : NavKey
+
+    @Serializable
+    data class DeviceActionsTab(val deviceId: DeviceId? = null) : NavKey
+
+    companion object {
+        val keys: List<NavKey> = listOf(
+            DeviceActionsTab(),
+            DeviceDetailsTab(),
+        )
+
+        val configuration: SavedStateConfiguration by lazy {
+            SavedStateConfiguration {
+                serializersModule = SerializersModule {
+                    polymorphic(NavKey::class) {
+                        subclass(DeviceDetailsTab::class, DeviceDetailsTab.serializer())
+                        subclass(DeviceActionsTab::class, DeviceActionsTab.serializer())
+                    }
+                }
+            }
+        }
+
+    }
+}
 
 sealed class SettingsRoutes : NavKey {
     @Serializable
