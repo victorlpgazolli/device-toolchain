@@ -1,9 +1,11 @@
 package dev.victorlpgazolli.devicetoolchain.data.model
 
+import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
 
 @JvmInline
+@Serializable
 value class DeviceId(val value: String)
 
 data class Device(

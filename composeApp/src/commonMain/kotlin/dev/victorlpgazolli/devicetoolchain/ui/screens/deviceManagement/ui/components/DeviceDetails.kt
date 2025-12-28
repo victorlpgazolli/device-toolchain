@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections
+package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
@@ -26,8 +29,6 @@ import androidx.compose.ui.unit.dp
 import dev.victorlpgazolli.devicetoolchain.data.model.Device
 import dev.victorlpgazolli.devicetoolchain.data.model.DeviceAction
 import dev.victorlpgazolli.devicetoolchain.data.model.DeviceStatus
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components.DeviceActionsContent
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components.DeviceDetailsContent
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceDetailTab
 
 
@@ -44,7 +45,6 @@ fun DeviceDetails(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // Header
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -56,7 +56,11 @@ fun DeviceDetails(
                     IconButton(onClick = {
                         onClose()
                     }) {
-                        Text("Voltar")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     }
                     Column {
                         Text(
@@ -87,7 +91,6 @@ fun DeviceDetails(
                 }
             }
 
-            // Tabs
             PrimaryTabRow(selectedTabIndex = selectedTab.ordinal) {
                 DeviceDetailTab.entries.forEach { tab ->
                     Tab(
@@ -98,7 +101,6 @@ fun DeviceDetails(
                 }
             }
 
-            // Content
             Box(modifier = Modifier.fillMaxSize().padding(16.dp)) {
                 when (selectedTab) {
                     DeviceDetailTab.DETAILS -> DeviceDetailsContent(selectedDevice)

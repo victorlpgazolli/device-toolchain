@@ -1,6 +1,5 @@
 package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel
 
-import dev.victorlpgazolli.devicetoolchain.data.model.Device
 import dev.victorlpgazolli.devicetoolchain.data.source.DeviceDataSource
 import dev.victorlpgazolli.devicetoolchain.ui.UiModel
 import kotlinx.coroutines.launch
@@ -8,9 +7,6 @@ import kotlinx.coroutines.launch
 public sealed class DeviceManagementUiAction {
     data object Refresh: DeviceManagementUiAction()
     data class ChangeTab(val tab: DeviceDetailTab): DeviceManagementUiAction()
-    data class SelectDevice(val device: Device): DeviceManagementUiAction()
-
-    data object UnselectDevice: DeviceManagementUiAction()
 
     data class ChangeView(val view: ViewType): DeviceManagementUiAction()
 }
@@ -27,8 +23,6 @@ class DeviceManagementUiModel(
         when(action) {
             is DeviceManagementUiAction.Refresh -> refreshDevices()
             is DeviceManagementUiAction.ChangeTab -> changeTab(action.tab)
-            is DeviceManagementUiAction.SelectDevice -> selectDevice(action.device)
-            is DeviceManagementUiAction.UnselectDevice -> unselectDevice()
             is DeviceManagementUiAction.ChangeView -> changeView(action.view)
         }
     }
@@ -59,14 +53,5 @@ class DeviceManagementUiModel(
             currentView = view
         )
     }
-    fun selectDevice(device: Device) = updateState { state ->
-        state.copy(
-            selectedDeviceId = device.id,
-        )
-    }
-    fun unselectDevice() = updateState { state ->
-        state.copy(
-            selectedDeviceId = null
-        )
-    }
+
 }

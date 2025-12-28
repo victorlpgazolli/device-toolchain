@@ -1,12 +1,11 @@
 package dev.victorlpgazolli.devicetoolchain.ui.screens
 
 import androidx.compose.runtime.Composable
-
-interface ScreenNameRegistry
+import androidx.navigation3.runtime.NavKey
 
 abstract class Screen {
 
-    abstract val name: ScreenNameRegistry
+    abstract val name: NavKey
 
     @Composable
     abstract fun Content(): Unit

@@ -27,7 +27,6 @@ import dev.victorlpgazolli.devicetoolchain.ui.screens.shared.PlatformIcon
 @Composable
 fun DeviceTable(
     devices: List<Device>,
-    selectedDevice: Device?,
     onDeviceSelected: (Device) -> Unit
 ) {
     Card(
@@ -65,14 +64,11 @@ fun DeviceTable(
             // Device list
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
                 itemsIndexed(devices) { index, device ->
-                    val isSelected = device.id == selectedDevice?.id
-
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surface
+                                MaterialTheme.colorScheme.surface
                             )
                             .clickable { onDeviceSelected(device) }
                             .padding(vertical = 8.dp, horizontal = 16.dp)

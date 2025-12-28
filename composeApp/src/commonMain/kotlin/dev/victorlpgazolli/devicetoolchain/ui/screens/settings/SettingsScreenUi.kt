@@ -10,9 +10,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,12 +60,11 @@ fun SettingsView(
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-//                            Icon(
-//                                Icons.Filled.Build,
-//                                contentDescription = "Setup",
-//                                tint = MaterialTheme.colorScheme.primary
-//                            )
-                            Text("Icon Build")
+                            Icon(
+                                Icons.Filled.Build,
+                                contentDescription = "Setup",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 "Setup",
@@ -93,12 +96,11 @@ fun SettingsView(
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-//                            Icon(
-//                                Icons.Filled.Info,
-//                                contentDescription = "About",
-//                                tint = MaterialTheme.colorScheme.primary
-//                            )
-                            Text("Icon Info")
+                            Icon(
+                                Icons.Filled.Info,
+                                contentDescription = "About",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 "About",

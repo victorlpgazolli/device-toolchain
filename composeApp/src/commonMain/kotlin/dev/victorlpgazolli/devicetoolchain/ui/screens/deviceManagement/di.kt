@@ -1,6 +1,5 @@
 package dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement
 
-import dev.victorlpgazolli.devicetoolchain.di.bindScreen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiModel
 import org.kodein.di.DI
 import org.kodein.di.bindSingleton
@@ -12,5 +11,4 @@ internal val deviceManagementDiModule = DI.Module("deviceManagementDiModule") {
             deviceDataSource = instance()
         )
     }
-    bindScreen(DeviceManagementScreen)
 }

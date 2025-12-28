@@ -8,10 +8,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,8 +61,7 @@ fun DeviceActionsContent(
                         enabled = device.status == DeviceStatus.ONLINE,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-//                        Icon(Icons.Filled.CameraAlt, contentDescription = null)
-                        Text("Icon CameraAlt")
+                        Icon(Icons.Filled.CameraAlt, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Take Screenshot")
                     }
@@ -67,7 +73,7 @@ fun DeviceActionsContent(
                         enabled = device.status == DeviceStatus.ONLINE,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-//                        Icon(Icons.Filled.RestartAlt, contentDescription = null)
+                        Icon(Icons.Filled.RestartAlt, contentDescription = null)
                         Text("Icon RestartAlt")
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Reboot Device")
@@ -80,8 +86,7 @@ fun DeviceActionsContent(
                         enabled = device.status == DeviceStatus.ONLINE,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-//                        Icon(Icons.Filled.Download, contentDescription = null)
-                        Text("Icon Download")
+                        Icon(Icons.Filled.Download, contentDescription = "download icon")
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Install Application")
                     }
@@ -93,8 +98,7 @@ fun DeviceActionsContent(
                         enabled = device.status == DeviceStatus.ONLINE,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-//                        Icon(Icons.Filled.Clear, contentDescription = null)
-                        Text("Icon Clear")
+                        Icon(Icons.Filled.Clear, contentDescription = "clear cache icon")
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Clear Cache")
                     }
@@ -109,7 +113,7 @@ fun DeviceActionsContent(
                         ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-//                        Icon(Icons.Filled.Warning, contentDescription = null)
+                        Icon(Icons.Filled.Warning, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Factory Reset")
                     }

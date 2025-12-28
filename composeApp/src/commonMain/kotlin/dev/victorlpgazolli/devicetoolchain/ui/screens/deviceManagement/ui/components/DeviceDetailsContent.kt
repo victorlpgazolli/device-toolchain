@@ -10,8 +10,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BatteryFull
+import androidx.compose.material.icons.filled.SignalCellular4Bar
+import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -91,12 +97,11 @@ fun DeviceDetailsContent(device: Device) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-//                            Icon(
-//                                Icons.Filled.BatteryFull,
-//                                contentDescription = "Battery",
-//                                tint = MaterialTheme.colorScheme.primary
-//                            )
-                            Text("Icon BatteryFull")
+                            Icon(
+                                Icons.Filled.BatteryFull,
+                                contentDescription = "Battery",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 "Battery",
@@ -134,11 +139,11 @@ fun DeviceDetailsContent(device: Device) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-//                            Icon(
-//                                Icons.Filled.Storage,
-//                                contentDescription = "Storage",
-//                                tint = MaterialTheme.colorScheme.primary
-//                            )
+                            Icon(
+                                Icons.Filled.Storage,
+                                contentDescription = "Storage",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                             Text("Icon Storage")
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
@@ -185,12 +190,11 @@ fun DeviceDetailsContent(device: Device) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-//                            Icon(
-//                                Icons.Filled.Wifi,
-//                                contentDescription = "Network",
-//                                tint = MaterialTheme.colorScheme.primary
-//                            )
-                            Text("Icon Wifi")
+                            Icon(
+                                Icons.Filled.Wifi,
+                                contentDescription = "Network",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 "Network",
@@ -214,12 +218,11 @@ fun DeviceDetailsContent(device: Device) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-//                                        Icon(
-//                                            Icons.Filled.SignalCellular4Bar,
-//                                            contentDescription = "Signal",
-//                                            tint = MaterialTheme.colorScheme.primary
-//                                        )
-                                        Text("Icon SignalCellular4Bar")
+                                        Icon(
+                                            Icons.Filled.SignalCellular4Bar,
+                                            contentDescription = "Signal",
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text("$signal%", fontWeight = FontWeight.Medium)
                                     }

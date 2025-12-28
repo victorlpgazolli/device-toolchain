@@ -6,7 +6,6 @@ import dev.victorlpgazolli.devicetoolchain.ui.screens.settings.settingsDiModule
 import org.kodein.di.DI
 
 val appModule = DI {
-    import(screensModule)
     import(dataSourceModule)
     import(deviceManagementDiModule)
     import(settingsDiModule)

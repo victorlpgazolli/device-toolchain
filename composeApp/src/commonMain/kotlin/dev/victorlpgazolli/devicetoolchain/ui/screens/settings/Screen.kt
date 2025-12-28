@@ -2,15 +2,14 @@ package dev.victorlpgazolli.devicetoolchain.ui.screens.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import dev.victorlpgazolli.devicetoolchain.navigation.SettingsRoutes
 import dev.victorlpgazolli.devicetoolchain.ui.screens.Screen
-import dev.victorlpgazolli.devicetoolchain.ui.screens.ScreenNameRegistry
 import dev.victorlpgazolli.devicetoolchain.ui.screens.settings.uiModel.SettingsUiModel
 import org.kodein.di.compose.rememberInstance
 
-data object Settings: ScreenNameRegistry
 
 data object SettingsScreen: Screen() {
-    override val name = Settings
+    override val name = SettingsRoutes.SettingsHomePage
 
     @Composable
     override fun Content() {

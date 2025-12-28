@@ -10,19 +10,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components.DeviceTable
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.DeviceDetails
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import dev.victorlpgazolli.devicetoolchain.navigation.DeviceManagementRoutes
+import dev.victorlpgazolli.devicetoolchain.navigation.LocalNavigator
+import dev.victorlpgazolli.devicetoolchain.navigation.fallbackRouteEntry
+import dev.victorlpgazolli.devicetoolchain.navigation.featureDeviceManagement
+import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavigator
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiState
 
@@ -32,15 +41,21 @@ fun DeviceManagerScreen(
     uiState: DeviceManagementUiState,
     handleAction: (DeviceManagementUiAction) -> Unit
 ) {
-    val selectedDevice = remember(
-        uiState.selectedDeviceId,
-        uiState.loading,
-        uiState.devices
+    val entryProvider = entryProvider(
+        fallback = {
+            return@entryProvider DeviceManagementRoutes.fallbackRouteEntry()
+        }
     ) {
-        uiState.devices.find { it.id == uiState.selectedDeviceId }
+        featureDeviceManagement()
     }
+    val backStack = rememberNavBackStack(
+        configuration = DeviceManagementRoutes.configuration,
+        *DeviceManagementRoutes.keys.toTypedArray()
+    )
+
+    val navigator = rememberNavigator(backStack)
+
     Column(modifier = Modifier.fillMaxSize()) {
-        // Header
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -74,8 +89,7 @@ fun DeviceManagerScreen(
                         strokeWidth = 2.dp
                     )
                 } else {
-//                    Icon(Icons.Filled.Refresh, contentDescription = null)
-                    Text("Icon Refresh")
+                    Icon(Icons.Filled.Refresh, contentDescription = "refresh devices icon")
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Refresh")
@@ -84,17 +98,14 @@ fun DeviceManagerScreen(
 
         Divider()
 
-        // Content
         Row(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Device Table
             Box(
                 modifier = Modifier
-                    .weight(if (selectedDevice != null) 1f else 2f)
             ) {
                 if (uiState.loading) {
                     Box(
@@ -104,36 +115,14 @@ fun DeviceManagerScreen(
                         CircularProgressIndicator()
                     }
                 } else {
-                    selectedDevice?.let {
-                        DeviceDetails(
-                            selectedDevice = it,
-                            onClose = { handleAction(DeviceManagementUiAction.UnselectDevice) },
-                            onTabSelected = { tab -> handleAction(
-                                DeviceManagementUiAction.ChangeTab(tab)
-                            ) },
-                            selectedTab = uiState.selectedTab,
-                            onActionExecuted = { action ->
-//                            uiState.isExecutingAction = true
-//                            CoroutineScope(Dispatchers.Main).launch {
-//                                delay(2000) // Simula execução da ação
-//                                uiState.isExecutingAction = false
-//                            }
-                            }
+                    CompositionLocalProvider(LocalNavigator provides navigator) {
+                        NavDisplay(
+                            entryProvider = entryProvider,
+                            backStack = backStack,
                         )
-                    } ?:  DeviceTable(
-                            devices = uiState.devices,
-                            selectedDevice = selectedDevice,
-                            onDeviceSelected = { device ->
-                                handleAction(
-                                    DeviceManagementUiAction.SelectDevice(device)
-                                )
-                            }
-                        )
+                    }
                 }
             }
-
-            // Device Details
-
         }
     }
 }
