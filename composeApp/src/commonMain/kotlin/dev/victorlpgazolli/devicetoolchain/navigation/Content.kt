@@ -8,7 +8,6 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import dev.victorlpgazolli.devicetoolchain.data.model.DeviceId
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.DeviceManagementScreen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.ConnectedDevicesListSection
@@ -66,27 +65,52 @@ val deviceIdParamDecorator: NavEntryDecorator<NavKey> = NavEntryDecorator(
 )
 
 @Composable
-fun rememberDecorators(
-    backStack: NavBackStack<NavKey>,
+fun rememberDecoratorsInternal(
+    stack: StableBackStack<NavKey>,
+    navigator: Navigator,
     vararg additionalDecorators: NavEntryDecorator<NavKey>,
 ): List<NavEntryDecorator<NavKey>> {
-    val saveableStateHolderDecorator = rememberSaveableStateHolderNavEntryDecorator<NavKey>()
-    val navigatorSubRouteDecorator = remember(backStack) {
-        getNavigatorSubRouteDecorator(backStack)
+    val navigatorSubRouteDecorator = remember(stack, navigator) {
+        getNavigatorSubRouteDecorator(stack.backStack, navigator)
     }
 
     return listOf(
-        saveableStateHolderDecorator,
         navigatorSubRouteDecorator,
         *additionalDecorators
     )
 }
 
+@Composable
+fun rememberDecorators(
+    stack: StableBackStack<NavKey>,
+    vararg additionalDecorators: NavEntryDecorator<NavKey>,
+): List<NavEntryDecorator<NavKey>> =
+    rememberDecoratorsInternal(
+        stack = stack,
+        navigator = Navigator(stack),
+        *additionalDecorators
+    )
 
-fun getNavigatorSubRouteDecorator(backStack: NavBackStack<NavKey>) = NavEntryDecorator<NavKey>(
+
+@Composable
+fun rememberDecorators(
+    navigator: Navigator,
+    vararg additionalDecorators: NavEntryDecorator<NavKey>,
+): List<NavEntryDecorator<NavKey>> =
+    rememberDecoratorsInternal(
+        stack = navigator.stack,
+        navigator = navigator,
+        *additionalDecorators
+    )
+
+
+fun getNavigatorSubRouteDecorator(
+    backStack: NavBackStack<NavKey>,
+    navigator: Navigator = Navigator(backStack.toStable())
+) = NavEntryDecorator<NavKey>(
     decorate = { entry ->
         CompositionLocalProvider(
-            LocalNavigator provides Navigator(backStack)
+            LocalNavigator provides navigator
         ) {
             entry.Content()
         }

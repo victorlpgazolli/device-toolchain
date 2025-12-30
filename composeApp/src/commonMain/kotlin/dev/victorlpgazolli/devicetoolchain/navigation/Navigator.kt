@@ -1,22 +1,19 @@
 package dev.victorlpgazolli.devicetoolchain.navigation
 
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 
-class Navigator(val backStack: NavBackStack<NavKey>) {
+class Navigator(val stack: StableBackStack<NavKey>) {
     fun navigate(route: NavKey){
-        backStack.add(route)
+        stack.backStack.add(route)
     }
 
     fun replace(route: NavKey){
-        backStack.removeLastOrNull()
+        stack.backStack.removeLastOrNull()
         navigate(route)
     }
 
     fun goBack(){
-        backStack.removeLastOrNull()
+        stack.backStack.removeLastOrNull()
     }
 
-    val currentRoute: NavKey
-        get() = backStack.last()
 }

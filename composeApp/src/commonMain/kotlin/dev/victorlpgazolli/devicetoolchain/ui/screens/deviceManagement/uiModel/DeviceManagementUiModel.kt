@@ -6,7 +6,9 @@ import kotlinx.coroutines.launch
 
 public sealed class DeviceManagementUiAction {
     data object Refresh: DeviceManagementUiAction()
+    data class ChangeTab(val tab: DeviceDetailTab): DeviceManagementUiAction()
 
+    data class ChangeView(val view: ViewType): DeviceManagementUiAction()
 }
 
 class DeviceManagementUiModel(
@@ -20,6 +22,8 @@ class DeviceManagementUiModel(
     fun handleAction(action: DeviceManagementUiAction): Unit {
         when(action) {
             is DeviceManagementUiAction.Refresh -> refreshDevices()
+            is DeviceManagementUiAction.ChangeTab -> changeTab(action.tab)
+            is DeviceManagementUiAction.ChangeView -> changeView(action.view)
         }
     }
 
@@ -38,6 +42,16 @@ class DeviceManagementUiModel(
                 )
             }
         }
+    }
+    fun changeTab(tab: DeviceDetailTab) = updateState { state ->
+        state.copy(
+            selectedTab = tab
+        )
+    }
+    fun changeView(view: ViewType) = updateState { state ->
+        state.copy(
+            currentView = view
+        )
     }
 
 }

@@ -25,13 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import dev.victorlpgazolli.devicetoolchain.navigation.DeviceManagementRoutes
 import dev.victorlpgazolli.devicetoolchain.navigation.LocalNavigator
 import dev.victorlpgazolli.devicetoolchain.navigation.fallbackRouteEntry
 import dev.victorlpgazolli.devicetoolchain.navigation.featureDeviceManagement
 import dev.victorlpgazolli.devicetoolchain.navigation.rememberDecorators
+import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavStack
 import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavigator
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiState
@@ -49,12 +49,12 @@ fun DeviceManagerScreen(
     ) {
         featureDeviceManagement()
     }
-    val backStack = rememberNavBackStack(
+    val stack = rememberNavStack(
         configuration = DeviceManagementRoutes.configuration,
-        *DeviceManagementRoutes.keys.toTypedArray()
+        initialStack = DeviceManagementRoutes.initialStack
     )
 
-    val navigator = rememberNavigator(backStack)
+    val navigator = rememberNavigator(stack)
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -119,8 +119,8 @@ fun DeviceManagerScreen(
                     CompositionLocalProvider(LocalNavigator provides navigator) {
                         NavDisplay(
                             entryProvider = entryProvider,
-                            backStack = backStack,
-                            entryDecorators = rememberDecorators(backStack)
+                            backStack = stack.backStack,
+                            entryDecorators = rememberDecorators(stack)
                         )
                     }
                 }

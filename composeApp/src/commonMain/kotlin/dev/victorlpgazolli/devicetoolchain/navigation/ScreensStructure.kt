@@ -15,9 +15,8 @@ sealed class RootRoutesStructure {
     data object SettingsPage : NavKey
 
     companion object {
-        val keys = listOf(
-            SettingsPage,
-            DeviceManagementPage,
+        val initialStack = listOf(
+            DeviceManagementPage
         )
         val configuration: SavedStateConfiguration by lazy {
             SavedStateConfiguration {
@@ -40,8 +39,7 @@ sealed class DeviceManagementRoutes : NavKey {
     data class DeviceInfoSection(val deviceId: DeviceId? = null): NavKey
 
     companion object {
-        val keys: List<NavKey> = listOf(
-            DeviceInfoSection(),
+        val initialStack: List<NavKey> = listOf(
             ConnectedDevicesListSection,
         )
 
@@ -65,9 +63,8 @@ sealed class DeviceInfoSectionTabs {
     data class DeviceActionsTab(val deviceId: DeviceId? = null) : NavKey
 
     companion object {
-        val keys: List<NavKey> = listOf(
-            DeviceActionsTab(),
-            DeviceDetailsTab(),
+        fun getInitialStack(deviceId: DeviceId): List<NavKey> = listOf(
+            DeviceDetailsTab(deviceId),
         )
 
         val configuration: SavedStateConfiguration by lazy {

@@ -74,7 +74,6 @@ fun DeviceActionsContent(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Filled.RestartAlt, contentDescription = null)
-                        Text("Icon RestartAlt")
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Reboot Device")
                     }

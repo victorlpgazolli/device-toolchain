@@ -25,12 +25,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import dev.victorlpgazolli.devicetoolchain.di.appModule
 import dev.victorlpgazolli.devicetoolchain.navigation.RootRoutesStructure
 import dev.victorlpgazolli.devicetoolchain.navigation.appFeatures
+import dev.victorlpgazolli.devicetoolchain.navigation.lastOrNull
 import dev.victorlpgazolli.devicetoolchain.navigation.rememberDecorators
+import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavStack
 import dev.victorlpgazolli.devicetoolchain.navigation.rememberNavigator
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiModel
@@ -50,15 +51,14 @@ class Entrypoint {
             withDI(appModule) {
                 val uiModel by rememberInstance<DeviceManagementUiModel>()
 
-                val backStack = rememberNavBackStack(
+                val backStack = rememberNavStack(
                     configuration = RootRoutesStructure.configuration,
-                    *RootRoutesStructure.keys.toTypedArray()
+                    initialStack = RootRoutesStructure.initialStack
                 )
                 val entryProvider = entryProvider {
                     appFeatures()
                 }
                 val navigator = rememberNavigator(backStack)
-
                 LaunchedEffect(Unit) {
                     CoroutineScope(Dispatchers.Main).launch {
                         uiModel.handleAction(
@@ -69,23 +69,23 @@ class Entrypoint {
 
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
+                backStack.lastOrNull()?.let { currentView ->
+                    ModalNavigationDrawer(
+                        drawerState = drawerState,
+                        drawerContent = {
+                            CollapsibleSidebar(
+                                currentView = currentView,
+                                onViewChange = { navigationKey ->
+                                    navigator.replace(navigationKey)
 
-                ModalNavigationDrawer(
-                    drawerState = drawerState,
-                    drawerContent = {
-                        CollapsibleSidebar(
-                            currentView = navigator.currentRoute,
-                            onViewChange = { navigationKey ->
-                                navigator.replace(navigationKey)
-
-                                scope.launch {
-                                    drawerState.close()
-                                }
-                            },
-                        )
-                    },
-                    gesturesEnabled = drawerState.isOpen
-                ) {
+                                    scope.launch {
+                                        drawerState.close()
+                                    }
+                                },
+                            )
+                        },
+                        gesturesEnabled = drawerState.isOpen
+                    ) {
                         Scaffold(
                             topBar = {
                                 TopAppBar(
@@ -110,13 +110,14 @@ class Entrypoint {
                         ) { paddingValues ->
                             Box(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
                                 NavDisplay(
-                                    backStack = backStack,
+                                    backStack = backStack.backStack,
                                     entryProvider = entryProvider,
                                     entryDecorators = rememberDecorators(backStack)
                                 )
                             }
                         }
                     }
+                }
             }
         }
     }

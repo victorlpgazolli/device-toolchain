@@ -9,6 +9,7 @@ import dev.victorlpgazolli.devicetoolchain.navigation.LocalParams
 import dev.victorlpgazolli.devicetoolchain.navigation.NavigationParams
 import dev.victorlpgazolli.devicetoolchain.ui.screens.Screen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.components.DeviceDetails
+import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiAction
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.uiModel.DeviceManagementUiModel
 import org.kodein.di.compose.rememberInstance
 
@@ -25,21 +26,22 @@ data object DeviceInfoSection: Screen() {
         }
         val navigator = LocalNavigator.current
 
-        selectDevice?.let { device ->
-            navigator?.currentRoute?.let { selectedTab ->
-                DeviceDetails(
-                    selectedDevice = device,
-                    onClose = {
-                        navigator?.replace(
-                            DeviceManagementRoutes.ConnectedDevicesListSection
-                        )
-                    },
-                    onTabSelected = { tab ->
-                        navigator.replace(tab)
-                    },
-                    selectedTab = selectedTab,
-                )
-            }
+        selectDevice?.let {
+            DeviceDetails(
+                selectedDevice = selectDevice,
+                onClose = {
+                    navigator?.replace(
+                        DeviceManagementRoutes.ConnectedDevicesListSection
+                    )
+                },
+                onTabSelected = { tab ->
+                    uiModel.handleAction(
+                        DeviceManagementUiAction.ChangeTab(tab)
+                    )
+                },
+                selectedTab = uiState.selectedTab,
+                onActionExecuted = { }
+            )
         }
     }
 }
