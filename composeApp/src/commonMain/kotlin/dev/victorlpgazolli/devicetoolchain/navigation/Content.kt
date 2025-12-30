@@ -8,12 +8,9 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
-import dev.victorlpgazolli.devicetoolchain.data.model.DeviceId
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.DeviceManagementScreen
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.ConnectedDevicesListSection
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.DeviceInfoSection
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.deviceInfo.DetailsTab
-import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.deviceInfo.DeviceActionsTab
 import dev.victorlpgazolli.devicetoolchain.ui.screens.settings.SettingsScreen
 
 fun DeviceManagementRoutes.Companion.fallbackRouteEntry(): NavEntry<NavKey> = NavEntry(
@@ -34,35 +31,6 @@ fun EntryProviderScope<NavKey>.featureDeviceManagement() {
     }
 }
 
-fun getDeviceDetailsTabEntry(deviceId: DeviceId): NavEntry<NavKey> = NavEntry(
-    key = DeviceInfoSectionTabs.DeviceDetailsTab(deviceId),
-    metadata = mapOf(
-        "deviceId" to deviceId
-    )
-) {
-    DetailsTab.Content()
-}
-
-
-fun getDeviceActionsTabEntry(deviceId: DeviceId): NavEntry<NavKey> = NavEntry(
-    key = DeviceInfoSectionTabs.DeviceActionsTab(deviceId),
-    metadata = mapOf(
-        "deviceId" to deviceId
-    )
-) {
-    DeviceActionsTab.Content()
-}
-val deviceIdParamDecorator: NavEntryDecorator<NavKey> = NavEntryDecorator(
-    decorate = { entry ->
-        val deviceId = entry.metadata["deviceId"] as? DeviceId
-            ?: error("DeviceId is required for DeviceInfoSectionTabs entries")
-        CompositionLocalProvider(
-            LocalParams provides NavigationParams.DeviceInfoParams(deviceId)
-        ) {
-            entry.Content()
-        }
-    }
-)
 
 @Composable
 fun rememberDecoratorsInternal(
@@ -92,17 +60,6 @@ fun rememberDecorators(
     )
 
 
-@Composable
-fun rememberDecorators(
-    navigator: Navigator,
-    vararg additionalDecorators: NavEntryDecorator<NavKey>,
-): List<NavEntryDecorator<NavKey>> =
-    rememberDecoratorsInternal(
-        stack = navigator.stack,
-        navigator = navigator,
-        *additionalDecorators
-    )
-
 
 fun getNavigatorSubRouteDecorator(
     backStack: NavBackStack<NavKey>,
@@ -116,14 +73,6 @@ fun getNavigatorSubRouteDecorator(
         }
     }
 )
-
-fun DeviceInfoSectionTabs.Companion.getFallbackScreen(deviceId: DeviceId): NavEntry<NavKey> =
-    getDeviceDetailsTabEntry(deviceId)
-
-fun EntryProviderScope<NavKey>.featureDeviceInfoTabs(deviceId: DeviceId) {
-    getDeviceDetailsTabEntry(deviceId)
-    getDeviceActionsTabEntry(deviceId)
-}
 
 fun EntryProviderScope<NavKey>.appFeatures() {
     entry<RootRoutesStructure.DeviceManagementPage> {
