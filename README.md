@@ -13,7 +13,7 @@ Device Toolchain is a cross-platform application built with Kotlin Multiplatform
 
 ![Device Toolchain Screenshot](./assets/project_main_screen.png)
 
-<video src="./assets/preview.mp4" controls></video>
+![Device Toolchain Preview](./assets/preview.gif)
 
 ## Features
 
