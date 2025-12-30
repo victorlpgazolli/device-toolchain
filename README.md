@@ -19,13 +19,14 @@ Device Toolchain is a cross-platform application built with Kotlin Multiplatform
 
 - [x] List connected devices
     - [x] Android
-    - [ ] iOS **Coming Soon**
+    - [ ] iOS - **Coming Soon**
 - [x] Fetch device information
-- [ ] Perform basic device operations **Coming Soon**
+- [ ] Perform basic device operations - **Coming Soon**
     - [ ] Install/Uninstall applications
     - [ ] Reboot devices
     - [ ] Capture screenshots
     - [ ] Mirror device screen??
-- [ ] Start/Stop device emulators/simulators **TO DO**
+- [ ] Start/Stop device emulators/simulators - **TO DO**
     - [ ] Android Emulators
     - [ ] iOS Simulators
+- [ ] Integration with [adborc](https://github.com/mobi-nex/adborc)??
