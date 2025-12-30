@@ -1,6 +1,7 @@
 package dev.victorlpgazolli.devicetoolchain.ui.screens.settings
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import dev.victorlpgazolli.devicetoolchain.navigation.SettingsRoutes
 import dev.victorlpgazolli.devicetoolchain.ui.screens.Screen
@@ -15,6 +16,10 @@ data object SettingsScreen: Screen() {
     override fun Content() {
         val uiModel by rememberInstance<SettingsUiModel>()
         val uiState by uiModel.collectAsState()
+
+        LaunchedEffect(Unit) {
+            uiModel.fetchConfigurations()
+        }
 
         SettingsView(
             uiState = uiState,
