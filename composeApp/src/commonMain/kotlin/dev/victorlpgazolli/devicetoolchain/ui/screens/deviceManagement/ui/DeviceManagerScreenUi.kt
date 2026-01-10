@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,7 +54,6 @@ fun DeviceManagerScreen(
         configuration = DeviceManagementRoutes.configuration,
         initialStack = DeviceManagementRoutes.initialStack
     )
-
     val navigator = rememberNavigator(stack)
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -76,24 +76,47 @@ fun DeviceManagerScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Button(
-                onClick = {
-                    handleAction(
-                        DeviceManagementUiAction.Refresh
-                    )
-                },
-                enabled = !uiState.loading
+            Row (
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (uiState.loading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.width(16.dp).height(16.dp),
-                        strokeWidth = 2.dp
-                    )
-                } else {
-                    Icon(Icons.Filled.Refresh, contentDescription = "refresh devices icon")
+                Button(
+                    onClick = {
+                        handleAction(
+                            DeviceManagementUiAction.Refresh
+                        )
+                    },
+                    enabled = !uiState.loading
+                ) {
+                    if (uiState.loading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.width(16.dp).height(16.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(Icons.Filled.Refresh, contentDescription = "refresh devices icon")
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Refresh")
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Refresh")
+                Button(
+                    onClick = {
+                        navigator.navigate(
+                            DeviceManagementRoutes.AddDeviceSection
+                        )
+                    },
+                    enabled = !uiState.loading
+                ) {
+                    if (uiState.loading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.width(16.dp).height(16.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(Icons.Filled.Add, contentDescription = "add more devices icon")
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Add device")
+                }
             }
         }
 

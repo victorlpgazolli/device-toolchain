@@ -36,6 +36,9 @@ sealed class DeviceManagementRoutes : NavKey {
     data object ConnectedDevicesListSection : NavKey
 
     @Serializable
+    data object AddDeviceSection : NavKey
+
+    @Serializable
     data class DeviceInfoSection(val deviceId: DeviceId? = null): NavKey
 
     companion object {
@@ -49,6 +52,7 @@ sealed class DeviceManagementRoutes : NavKey {
                     polymorphic(NavKey::class) {
                         subclass(ConnectedDevicesListSection::class, ConnectedDevicesListSection.serializer())
                         subclass(DeviceInfoSection::class, DeviceInfoSection.serializer())
+                        subclass(AddDeviceSection::class, AddDeviceSection.serializer())
                     }
                 }
             }

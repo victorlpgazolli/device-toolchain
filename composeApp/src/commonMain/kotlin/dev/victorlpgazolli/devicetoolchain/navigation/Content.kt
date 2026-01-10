@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.DeviceManagementScreen
+import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.AddDeviceSection
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.ConnectedDevicesListSection
 import dev.victorlpgazolli.devicetoolchain.ui.screens.deviceManagement.ui.sections.DeviceInfoSection
 import dev.victorlpgazolli.devicetoolchain.ui.screens.settings.SettingsScreen
@@ -28,6 +29,10 @@ fun EntryProviderScope<NavKey>.featureDeviceManagement() {
         CompositionLocalProvider(LocalParams provides params) {
             DeviceInfoSection.Content()
         }
+    }
+
+    entry<DeviceManagementRoutes.AddDeviceSection> {
+        AddDeviceSection.Content()
     }
 }
 

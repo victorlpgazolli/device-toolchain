@@ -27,7 +27,7 @@ class DeviceManagementUiModel(
         }
     }
 
-    fun refreshDevices() {
+    private fun refreshDevices() {
         updateState {
             it.copy(
                 loading = true
@@ -43,12 +43,12 @@ class DeviceManagementUiModel(
             }
         }
     }
-    fun changeTab(tab: DeviceDetailTab) = updateState { state ->
+    private fun changeTab(tab: DeviceDetailTab) = updateState { state ->
         state.copy(
             selectedTab = tab
         )
     }
-    fun changeView(view: ViewType) = updateState { state ->
+    private fun changeView(view: ViewType) = updateState { state ->
         state.copy(
             currentView = view
         )

@@ -55,3 +55,6 @@ actual fun getPlatformDevices(): List<Device> {
     }
 }
 
+actual fun getSupportedPlatform(): List<Platform> {
+    TODO("Not yet implemented")
+}
