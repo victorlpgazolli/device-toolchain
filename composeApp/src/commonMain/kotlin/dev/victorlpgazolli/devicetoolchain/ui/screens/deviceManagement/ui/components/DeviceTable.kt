@@ -27,6 +27,7 @@ import dev.victorlpgazolli.devicetoolchain.ui.screens.shared.PlatformIcon
 @Composable
 fun DeviceTable(
     devices: List<Device>,
+    title: String = "Connected Devices",
     onDeviceSelected: (Device) -> Unit
 ) {
     Card(
@@ -35,7 +36,7 @@ fun DeviceTable(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Connected Devices",
+                text = title,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold
             )
